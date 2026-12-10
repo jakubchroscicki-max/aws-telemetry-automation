@@ -1,4 +1,4 @@
-# Evri Interview Prep: aws-telemetry-automation
+# Interview Prep: aws-telemetry-automation
 
 Assumed role: **Cloud / DevOps Engineer** (junior to mid level). Change the angle if the role is different.
 
@@ -31,7 +31,7 @@ Keep it short, then let them ask questions. Don't call it "banking" or "producti
 - **Be honest:** this is right for a throwaway lab and **wrong for production**. Say what you'd do for real: 7–35 days of automated backups, `DeletionProtection: true`, Multi-AZ, and a `DeletionPolicy: Snapshot` on the DB resource.
 
 ### D. FinOps / cost guardrail
-- AWS Budgets at $1/month with an 80% alert, plus tearing stacks down after verification. Connects to Evri: at their scale, cost visibility (tagging, budgets, rightsizing, Graviton) matters.
+- AWS Budgets at $1/month with an 80% alert, plus tearing stacks down after verification. At company scale, cost visibility (tagging, budgets, rightsizing, Graviton) matters.
 
 ---
 
@@ -75,21 +75,19 @@ Admitting these yourself, and knowing the fix, scores better than defending them
 - *How would you secure the pipeline?* OIDC instead of static keys, least-privilege deploy role, branch protection, required reviews, pinned action versions, secret scanning.
 - *How would you roll back?* CloudFormation rolls back automatically when an update fails. For apps, use blue/green or canary deployments (CodeDeploy, Lambda aliases with weighted traffic) and keep the previous artifact so you can redeploy it.
 
-**Ops / monitoring (important for a delivery company)**
-- *A parcel-tracking API is slow. How do you troubleshoot?* Find out how widespread it is → check dashboards (latency p95/p99, error rate, saturation) → look at recent deploys and changes → trace where the time goes (X-Ray or OpenTelemetry) → check the DB (connections, slow queries, CPU, IOPS) → mitigate first (roll back or scale out), then find the root cause and write a blameless postmortem.
-- *What would you alert on?* Symptoms users notice, not just CPU: error rate, latency against an SLO, queue backlog age, failed scan-event ingestion.
+**Ops / monitoring **
+- *An API is slow. How do you troubleshoot?* Find out how widespread it is → check dashboards (latency p95/p99, error rate, saturation) → look at recent deploys and changes → trace where the time goes (X-Ray or OpenTelemetry) → check the DB (connections, slow queries, CPU, IOPS) → mitigate first (roll back or scale out), then find the root cause and write a blameless postmortem.
+- *What would you alert on?* Symptoms users notice, not just CPU: error rate, latency against an SLO, queue backlog age, failed event ingestion.
 
 ---
 
-## 5. Connect it to Evri
+## 5. Connect it to the company
 
-Evri is one of the UK's largest parcel delivery companies (formerly Hermes UK). **Check recent news before the interview** (ownership, acquisitions, peak-season volumes, tech or engineering blog posts) so you can mention something current.
-
-Ways to link your project to their business:
-- **Tracking events are telemetry.** Every parcel scan at a hub, in a van or at a ParcelShop is an event. Your "telemetry ingestion" idea fits directly: something like API Gateway → Lambda/Kinesis/SQS → store → customer tracking page.
-- **Peak season (Black Friday → Christmas).** Traffic spikes hard. Talk about autoscaling, queues to absorb bursts, load testing, and freezing changes during peak.
-- **Cost at scale.** Your FinOps habits (budgets, Graviton, tearing down unused resources, tagging) are worth more at their volume.
-- **Reliability.** Customers notice straight away when tracking is wrong, so mention SLOs, alerting and incident response.
+Before the interview, read about the company and its recent news so you can mention something current. Then link your project to their business:
+- **Events are telemetry.** Orders, scans, payments and clicks are all event streams. Your "telemetry ingestion" idea maps to: API Gateway → Lambda/Kinesis/SQS → store → dashboard.
+- **Traffic peaks.** Talk about autoscaling, queues to absorb bursts, load testing, and change freezes during busy periods.
+- **Cost at scale.** Budgets, Graviton, tagging, tearing down unused resources.
+- **Reliability.** SLOs, alerting on what users notice, incident response and blameless postmortems.
 
 ---
 
