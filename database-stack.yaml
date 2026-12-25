@@ -42,7 +42,7 @@ Resources:
       Engine: 'postgres'
       EngineVersion: '16'
       MasterUsername: 'kuba_admin'
-      MasterUserPassword: 'SecureTelemetryPassword2026!'
+      ManageMasterUserPassword: true
       DBSubnetGroupName: !Ref RdsDbSubnetGroup
       VPCSecurityGroups:
         - !GetAtt PostgresDatabaseSecurityGroup.GroupId
